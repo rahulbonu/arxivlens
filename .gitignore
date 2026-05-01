@@ -1,0 +1,16 @@
+# env
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# ChromaDB
+backend/chroma_db/
+
+# Node
+node_modules/
+.next/
