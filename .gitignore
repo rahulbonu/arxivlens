@@ -14,3 +14,17 @@ backend/chroma_db/
 # Node
 node_modules/
 .next/
+
+# Evaluation runs
+# Keep the frozen CI baseline and the published report -- the gate compares
+# against baseline.json, and report.md is the artefact people actually read.
+# Timestamped sweeps accumulate on every run and are reproducible, so drop them.
+backend/eval/results/run-*.json
+backend/eval/results/ci*
+
+# Test and tooling caches
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store

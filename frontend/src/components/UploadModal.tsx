@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { X, UploadCloud, Loader2 } from "lucide-react";
+import { FileUp, Loader2, X } from "lucide-react";
 import { uploadPaper } from "@/lib/api";
 
 interface Props {
@@ -40,12 +40,20 @@ export default function UploadModal({ onClose, onUploaded }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-md p-6 shadow-2xl">
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="text-white font-semibold text-lg">Upload Paper</h2>
-          <button onClick={onClose} className="text-zinc-400 hover:text-white transition-colors">
-            <X size={20} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-xl border border-stone-700 bg-stone-950 p-5 shadow-2xl shadow-black/50">
+        <div className="mb-5 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-stone-50">Upload Paper</h2>
+            <p className="mt-1 text-sm text-stone-500">PDF files are indexed for chat.</p>
+          </div>
+          <button
+            type="button"
+            aria-label="Close upload dialog"
+            onClick={onClose}
+            className="grid size-9 place-items-center rounded-lg text-stone-400 transition hover:bg-stone-900 hover:text-stone-50"
+          >
+            <X size={18} />
           </button>
         </div>
 
@@ -55,22 +63,26 @@ export default function UploadModal({ onClose, onUploaded }: Props) {
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
           onClick={() => inputRef.current?.click()}
-          className={`w-full cursor-pointer border-2 border-dashed rounded-xl p-10 flex flex-col items-center gap-3 transition-colors ${
+          disabled={loading}
+          className={`flex w-full cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed p-10 transition ${
             dragging
-              ? "border-indigo-500 bg-indigo-500/10"
-              : "border-zinc-700 hover:border-zinc-500"
+              ? "border-emerald-300 bg-emerald-300/10"
+              : "border-stone-700 bg-stone-900/60 hover:border-stone-500"
           }`}
         >
           {loading ? (
-            <Loader2 size={32} className="text-indigo-400 animate-spin" />
+            <Loader2 size={34} className="animate-spin text-emerald-300" />
           ) : (
-            <UploadCloud size={32} className="text-zinc-500" />
+            <span className="grid size-12 place-items-center rounded-xl bg-amber-300/10 text-amber-200">
+              <FileUp size={28} />
+            </span>
           )}
-          <p className="text-sm text-zinc-400 text-center">
+          <p className="text-center text-sm font-medium text-stone-300">
             {loading
               ? "Parsing and embedding…"
               : "Drag & drop a PDF here, or click to browse"}
           </p>
+          <span className="text-xs text-stone-500">Maximum quality depends on extractable PDF text.</span>
           <input
             ref={inputRef}
             type="file"
@@ -81,7 +93,9 @@ export default function UploadModal({ onClose, onUploaded }: Props) {
         </button>
 
         {error && (
-          <p className="mt-3 text-sm text-red-400 text-center">{error}</p>
+          <p className="mt-3 rounded-lg border border-red-400/20 bg-red-500/10 px-3 py-2 text-center text-sm text-red-200">
+            {error}
+          </p>
         )}
       </div>
     </div>

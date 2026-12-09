@@ -18,3 +18,18 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 
 def embed_query(query: str) -> list[float]:
     return embed_texts([query])[0]
+
+
+def max_tokens() -> int:
+    """The model's hard input limit, in word pieces. Longer text is truncated."""
+    return get_model().max_seq_length
+
+
+def token_lengths(words: list[str]) -> list[int]:
+    """Word-piece count for each word, used to pack chunks within the limit.
+
+    Tokenising words in isolation can undercount slightly versus tokenising the
+    joined text, so callers should leave headroom below `max_tokens()`.
+    """
+    tokenizer = get_model().tokenizer
+    return [len(tokenizer.tokenize(w)) for w in words]

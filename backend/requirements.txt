@@ -7,3 +7,4 @@ pypdf==6.10.2
 sentence-transformers==5.4.1
 chromadb==1.5.8
 anthropic==0.97.0
+google-genai==3.3.0

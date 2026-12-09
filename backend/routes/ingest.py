@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from services.arxiv import fetch_metadata, fetch_pdf, _clean_arxiv_id
 from services.pdf_parser import parse_pdf
-from services.vector_store import upsert_chunks, paper_exists
+from services.vector_store import upsert_units, paper_exists
 import re
 
 router = APIRouter()
@@ -34,15 +34,16 @@ async def ingest_arxiv(req: IngestRequest):
     except Exception as e:
         raise HTTPException(status_code=422, detail=f"Could not download PDF: {e}")
 
-    chunks = parse_pdf(pdf_bytes, paper_id)
-    if not chunks:
+    units = parse_pdf(pdf_bytes, paper_id)
+    if not units["parents"]:
         raise HTTPException(status_code=422, detail="Could not extract text from PDF")
 
-    upsert_chunks(chunks, title=meta["title"], arxiv_id=arxiv_id)
+    counts = upsert_units(units, title=meta["title"], arxiv_id=arxiv_id)
 
     return {
         "paper_id": paper_id,
         "arxiv_id": arxiv_id,
         "title": meta["title"],
-        "chunks_ingested": len(chunks),
+        "chunks_ingested": counts["parents"],
+        "sentences_ingested": counts["sentences"],
     }

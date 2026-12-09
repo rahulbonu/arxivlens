@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from services.arxiv import fetch_metadata, fetch_pdf, _clean_arxiv_id
 from services.pdf_parser import parse_pdf
-from services.vector_store import upsert_chunks, paper_exists
+from services.vector_store import upsert_units, paper_exists
 import re
 
 PAPERS = [
@@ -50,9 +50,10 @@ def seed(arxiv_id: str) -> None:
     pdf_bytes = fetch_pdf(arxiv_id)
 
     print(f"  [chunk] parsing and embedding…")
-    chunks = parse_pdf(pdf_bytes, paper_id)
-    upsert_chunks(chunks, title=meta["title"], arxiv_id=arxiv_id)
-    print(f"  [done]  {len(chunks)} chunks stored\n")
+    units = parse_pdf(pdf_bytes, paper_id)
+    counts = upsert_units(units, title=meta["title"], arxiv_id=arxiv_id)
+    print(f"  [done]  {counts['parents']} chunks, "
+          f"{counts['sentences']} sentences stored\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,67 @@
+name: retrieval eval
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      # Parsing and retrieval invariants: units fit the embedding window, the
+      # sentence/parent hierarchy is an exact partition, no excerpt repeats a
+      # sentence. These need no index and no API key.
+      - name: Unit tests
+        working-directory: backend
+        run: python -m pytest -q
+
+      # The corpus is fetched from arXiv rather than committed, so the index is
+      # built fresh. Cached so most runs skip the download and embedding.
+      - name: Cache index
+        id: index-cache
+        uses: actions/cache@v4
+        with:
+          path: backend/chroma_db
+          key: chroma-${{ hashFiles('backend/services/pdf_parser.py', 'backend/services/text_splitter.py', 'backend/seed_papers.py') }}
+
+      - name: Build index
+        if: steps.index-cache.outputs.cache-hit != 'true'
+        working-directory: backend
+        run: python seed_papers.py
+
+      - name: Check gold labels resolve
+        working-directory: backend
+        run: python -m eval.build_gold --check
+
+      # Retrieval scoring calls no model API, so this gate runs without secrets.
+      - name: Retrieval eval
+        working-directory: backend
+        run: |
+          python -m eval.run_eval \
+            --out eval/results/ci.json \
+            --report eval/results/ci-report.md \
+            --gate eval/results/baseline.json \
+            --tolerance 0.02
+
+      - name: Publish report
+        if: always()
+        run: cat backend/eval/results/ci-report.md >> $GITHUB_STEP_SUMMARY || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: backend/eval/results/

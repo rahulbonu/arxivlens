@@ -1,6 +1,6 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from services.pdf_parser import parse_pdf
-from services.vector_store import upsert_chunks, paper_exists
+from services.vector_store import upsert_units, paper_exists
 import re
 
 router = APIRouter()
@@ -24,11 +24,16 @@ async def upload_paper(file: UploadFile = File(...)):
     if len(contents) == 0:
         raise HTTPException(status_code=400, detail="Empty file")
 
-    chunks = parse_pdf(contents, paper_id)
-    if not chunks:
+    units = parse_pdf(contents, paper_id)
+    if not units["parents"]:
         raise HTTPException(status_code=422, detail="Could not extract text from PDF")
 
     title = file.filename.rsplit(".", 1)[0].replace("_", " ").replace("-", " ").title()
-    upsert_chunks(chunks, title=title)
+    counts = upsert_units(units, title=title)
 
-    return {"paper_id": paper_id, "title": title, "chunks_ingested": len(chunks)}
+    return {
+        "paper_id": paper_id,
+        "title": title,
+        "chunks_ingested": counts["parents"],
+        "sentences_ingested": counts["sentences"],
+    }

@@ -1,0 +1,24 @@
+# The virtualenv is ~1.2 GB and is rebuilt inside the image. Sending it as
+# build context is the difference between a fast build and a failing one.
+venv/
+.venv/
+
+# Rebuilt from arXiv at boot or restored from a volume; never baked in.
+chroma_db/
+
+# Secrets stay in the platform's environment, not in the image.
+.env
+*.env
+!.env.example
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Evaluation history: the harness and labels ship, the run artefacts do not.
+eval/results/
+
+.DS_Store
+*.log

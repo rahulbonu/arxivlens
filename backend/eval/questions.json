@@ -1,0 +1,953 @@
+{
+  "description": "Labelled questions for retrieval and answer evaluation over the indexed corpus.",
+  "gold_definition": "A gold label is a sentence id. Labels are resolved from `locators` by build_gold.py and frozen into `gold_sentences`, so evaluation runs against fixed, auditable labels rather than a regex at scoring time.",
+  "questions": [
+    {
+      "id": "attn-optimizer",
+      "question": "What optimizer and beta values were used to train the Transformer?",
+      "paper_id": "1706_03762",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "0\\.98"
+        }
+      ],
+      "must_include": [
+        "Adam",
+        "0.98"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_143"
+      ]
+    },
+    {
+      "id": "attn-warmup",
+      "question": "How many warmup steps were used in the learning rate schedule?",
+      "paper_id": "1706_03762",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "warmup_?steps\\s*=\\s*4000|4000"
+        }
+      ],
+      "must_include": [
+        "4000"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_145"
+      ]
+    },
+    {
+      "id": "attn-label-smoothing",
+      "question": "What label smoothing value was applied during training?",
+      "paper_id": "1706_03762",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "label smoothing"
+        }
+      ],
+      "must_include": [
+        "0.1"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_151"
+      ]
+    },
+    {
+      "id": "attn-heads",
+      "question": "How many parallel attention heads does the base Transformer use?",
+      "paper_id": "1706_03762",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "h\\s*=\\s*8"
+        }
+      ],
+      "must_include": [
+        [
+          "8",
+          "eight"
+        ]
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_77"
+      ]
+    },
+    {
+      "id": "attn-bleu",
+      "question": "What BLEU score did the big model reach on WMT 2014 English-to-German?",
+      "paper_id": "1706_03762",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "28\\.4"
+        }
+      ],
+      "must_include": [
+        "28.4"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_5",
+        "1706_03762_sent_148",
+        "1706_03762_sent_153"
+      ]
+    },
+    {
+      "id": "bert-masking",
+      "question": "What percentage of WordPiece tokens are masked during pre-training?",
+      "paper_id": "1810_04805",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1810_04805",
+          "pattern": "mask 15% of all WordPiece|15% of all WordPiece"
+        }
+      ],
+      "must_include": [
+        "15"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1810_04805_sent_95"
+      ]
+    },
+    {
+      "id": "bert-params",
+      "question": "How many parameters do BERT-base and BERT-large have?",
+      "paper_id": "1810_04805",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "1810_04805",
+          "pattern": "110M|340M"
+        }
+      ],
+      "must_include": [
+        "110M",
+        "340M"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1810_04805_sent_71",
+        "1810_04805_sent_72",
+        "1810_04805_sent_218"
+      ]
+    },
+    {
+      "id": "gpt3-params",
+      "question": "How many parameters does the largest GPT-3 model have?",
+      "paper_id": "2005_14165",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2005_14165",
+          "pattern": "175 billion"
+        }
+      ],
+      "must_include": [
+        "175"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_14165_sent_4",
+        "2005_14165_sent_390",
+        "2005_14165_sent_459",
+        "2005_14165_sent_511",
+        "2005_14165_sent_726",
+        "2005_14165_sent_770",
+        "2005_14165_sent_1047",
+        "2005_14165_sent_1152"
+      ]
+    },
+    {
+      "id": "gpt3-tokens",
+      "question": "How many tokens were the GPT-3 models trained on?",
+      "paper_id": "2005_14165",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2005_14165",
+          "pattern": "300 billion tokens"
+        }
+      ],
+      "must_include": [
+        "300"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_14165_sent_457",
+        "2005_14165_sent_481"
+      ]
+    },
+    {
+      "id": "rag-chunks",
+      "question": "How is each Wikipedia article split for the retrieval index?",
+      "paper_id": "2005_11401",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2005_11401",
+          "pattern": "100-word chunks"
+        }
+      ],
+      "must_include": [
+        "100"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_11401_sent_74"
+      ]
+    },
+    {
+      "id": "rag-variants",
+      "question": "What are the two RAG formulations proposed?",
+      "paper_id": "2005_11401",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2005_11401",
+          "pattern": "two models that marginalize over the latent documents|In one approach, RAG-Sequence"
+        }
+      ],
+      "must_include": [
+        "RAG-Sequence",
+        "RAG-Token"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_11401_sent_37",
+        "2005_11401_sent_38"
+      ]
+    },
+    {
+      "id": "cot-model",
+      "question": "Which model and size is used for the headline chain-of-thought result?",
+      "paper_id": "2201_11903",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2201_11903",
+          "pattern": "prompting a PaLM 540B with just eight"
+        }
+      ],
+      "must_include": [
+        "PaLM",
+        "540B"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2201_11903_sent_5"
+      ]
+    },
+    {
+      "id": "cot-exemplars",
+      "question": "How many chain-of-thought exemplars are used in the prompt?",
+      "paper_id": "2201_11903",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2201_11903",
+          "pattern": "eight chain-of-thought|eight exemplars"
+        }
+      ],
+      "must_include": [
+        [
+          "eight",
+          "8"
+        ]
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2201_11903_sent_5",
+        "2201_11903_sent_187",
+        "2201_11903_sent_219",
+        "2201_11903_sent_723",
+        "2201_11903_sent_732"
+      ]
+    },
+    {
+      "id": "lora-reduction",
+      "question": "By how much does LoRA reduce the number of trainable parameters for GPT-3 175B?",
+      "paper_id": "2106_09685",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2106_09685",
+          "pattern": "10,?000\\s*times|10,?000×"
+        }
+      ],
+      "must_include": [
+        "10,000"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2106_09685_sent_4",
+        "2106_09685_sent_106",
+        "2106_09685_sent_236"
+      ]
+    },
+    {
+      "id": "lora-matrices",
+      "question": "Which weight matrices does the paper adapt with LoRA?",
+      "paper_id": "2106_09685",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2106_09685",
+          "pattern": "Wq, Wk, Wv"
+        }
+      ],
+      "must_include": [
+        [
+          "Wq",
+          "W_q",
+          "query"
+        ]
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2106_09685_sent_31",
+        "2106_09685_sent_98",
+        "2106_09685_sent_249",
+        "2106_09685_sent_256",
+        "2106_09685_sent_257"
+      ]
+    },
+    {
+      "id": "igpt-labelers",
+      "question": "How many contractors were hired to label the data?",
+      "paper_id": "2203_02155",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2203_02155",
+          "pattern": "40 contractors"
+        }
+      ],
+      "must_include": [
+        "40"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2203_02155_sent_29",
+        "2203_02155_sent_153",
+        "2203_02155_sent_424"
+      ]
+    },
+    {
+      "id": "igpt-small-beats-big",
+      "question": "Which InstructGPT model size outperformed the 175B GPT-3 in human evaluations?",
+      "paper_id": "2203_02155",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2203_02155",
+          "pattern": "outputs from the 1\\.3B parameter InstructGPT"
+        }
+      ],
+      "must_include": [
+        "1.3B"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2203_02155_sent_7",
+        "2203_02155_sent_46"
+      ]
+    },
+    {
+      "id": "llama-tokens",
+      "question": "How many tokens was LLaMA trained on?",
+      "paper_id": "2302_13971",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2302_13971",
+          "pattern": "1\\.4T|1\\.4 trillion"
+        }
+      ],
+      "must_include": [
+        "1.4"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2302_13971_sent_41",
+        "2302_13971_sent_56",
+        "2302_13971_sent_57",
+        "2302_13971_sent_74",
+        "2302_13971_sent_88"
+      ]
+    },
+    {
+      "id": "llama-norm",
+      "question": "What normalization function does LLaMA use?",
+      "paper_id": "2302_13971",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2302_13971",
+          "pattern": "RMSNorm"
+        }
+      ],
+      "must_include": [
+        "RMSNorm"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2302_13971_sent_63"
+      ]
+    },
+    {
+      "id": "react-benchmarks",
+      "question": "Which interactive decision making benchmarks does ReAct evaluate on?",
+      "paper_id": "2210_03629",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2210_03629",
+          "pattern": "two interactive decision making benchmarks"
+        }
+      ],
+      "must_include": [
+        "ALFWorld",
+        "WebShop"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2210_03629_sent_4"
+      ]
+    },
+    {
+      "id": "cai-rlaif",
+      "question": "What does the paper call training from AI feedback instead of human feedback?",
+      "paper_id": "2212_08073",
+      "type": "factual",
+      "locators": [
+        {
+          "paper_id": "2212_08073",
+          "pattern": "RLAIF"
+        }
+      ],
+      "must_include": [
+        "RLAIF"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2212_08073_sent_7",
+        "2212_08073_sent_74",
+        "2212_08073_sent_80",
+        "2212_08073_sent_160"
+      ]
+    },
+    {
+      "id": "attn-optim-multihop",
+      "question": "What optimizer was used, and how many warmup steps did its schedule use?",
+      "paper_id": "1706_03762",
+      "type": "multi_hop",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "0\\.98"
+        },
+        {
+          "paper_id": "1706_03762",
+          "pattern": "warmup_?steps\\s*=\\s*4000|4000"
+        }
+      ],
+      "must_include": [
+        "Adam",
+        "4000"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_143",
+        "1706_03762_sent_145"
+      ]
+    },
+    {
+      "id": "attn-hw-multihop",
+      "question": "What hardware was the model trained on, and what BLEU did it reach on English-to-German?",
+      "paper_id": "1706_03762",
+      "type": "multi_hop",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "P100"
+        },
+        {
+          "paper_id": "1706_03762",
+          "pattern": "28\\.4"
+        }
+      ],
+      "must_include": [
+        "P100",
+        "28.4"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_28",
+        "1706_03762_sent_138",
+        "1706_03762_sent_155",
+        "1706_03762_sent_166",
+        "1706_03762_sent_5",
+        "1706_03762_sent_148",
+        "1706_03762_sent_153"
+      ]
+    },
+    {
+      "id": "bert-tasks-multihop",
+      "question": "What are BERT's two pre-training objectives, and what masking rate does the first use?",
+      "paper_id": "1810_04805",
+      "type": "multi_hop",
+      "locators": [
+        {
+          "paper_id": "1810_04805",
+          "pattern": "mask 15% of all WordPiece|15% of all WordPiece"
+        },
+        {
+          "paper_id": "1810_04805",
+          "pattern": "next sentence prediction"
+        }
+      ],
+      "must_include": [
+        "15"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1810_04805_sent_95",
+        "1810_04805_sent_19",
+        "1810_04805_sent_103",
+        "1810_04805_sent_104",
+        "1810_04805_sent_106",
+        "1810_04805_sent_194",
+        "1810_04805_sent_195",
+        "1810_04805_sent_196",
+        "1810_04805_sent_273",
+        "1810_04805_sent_276",
+        "1810_04805_sent_283"
+      ]
+    },
+    {
+      "id": "lora-multihop",
+      "question": "Which matrices does LoRA adapt, and how much does it reduce trainable parameters?",
+      "paper_id": "2106_09685",
+      "type": "multi_hop",
+      "locators": [
+        {
+          "paper_id": "2106_09685",
+          "pattern": "Wq, Wk, Wv"
+        },
+        {
+          "paper_id": "2106_09685",
+          "pattern": "10,?000\\s*times|10,?000×"
+        }
+      ],
+      "must_include": [
+        "Wq",
+        "10,000"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2106_09685_sent_31",
+        "2106_09685_sent_98",
+        "2106_09685_sent_249",
+        "2106_09685_sent_256",
+        "2106_09685_sent_257",
+        "2106_09685_sent_4",
+        "2106_09685_sent_106",
+        "2106_09685_sent_236"
+      ]
+    },
+    {
+      "id": "rag-multihop",
+      "question": "What retriever and what generator does RAG combine?",
+      "paper_id": "2005_11401",
+      "type": "multi_hop",
+      "locators": [
+        {
+          "paper_id": "2005_11401",
+          "pattern": "Dense Passage Retriever"
+        }
+      ],
+      "must_include": [
+        "DPR",
+        "BART"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_11401_sent_22"
+      ]
+    },
+    {
+      "id": "igpt-multihop",
+      "question": "How many labelers were used, and which smaller model beat GPT-3 175B?",
+      "paper_id": "2203_02155",
+      "type": "multi_hop",
+      "locators": [
+        {
+          "paper_id": "2203_02155",
+          "pattern": "40 contractors"
+        },
+        {
+          "paper_id": "2203_02155",
+          "pattern": "outputs from the 1\\.3B parameter InstructGPT"
+        }
+      ],
+      "must_include": [
+        "40",
+        "1.3B"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2203_02155_sent_29",
+        "2203_02155_sent_153",
+        "2203_02155_sent_424",
+        "2203_02155_sent_7",
+        "2203_02155_sent_46"
+      ]
+    },
+    {
+      "id": "xp-rlhf-vs-rlaif",
+      "question": "Which papers train from human feedback and which from AI feedback?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2203_02155",
+          "pattern": "aligning language models with user intent on a wide range of tasks by"
+        },
+        {
+          "paper_id": "2212_08073",
+          "pattern": "we use 'RL from AI Feedback' \\(RLAIF\\)|RL from AI Feedback. {0,3}\\(RLAIF\\)|‘RL from AI Feedback’ \\(RLAIF\\)"
+        }
+      ],
+      "must_include": [
+        [
+          "RLAIF",
+          "AI feedback"
+        ]
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2203_02155_sent_3",
+        "2212_08073_sent_7"
+      ]
+    },
+    {
+      "id": "xp-scale",
+      "question": "How does GPT-3's parameter count compare with LLaMA's largest model?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2005_14165",
+          "pattern": "175 billion"
+        },
+        {
+          "paper_id": "2302_13971",
+          "pattern": "ranges from 7B to 65B"
+        }
+      ],
+      "must_include": [
+        "175"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_14165_sent_4",
+        "2005_14165_sent_390",
+        "2005_14165_sent_459",
+        "2005_14165_sent_511",
+        "2005_14165_sent_726",
+        "2005_14165_sent_770",
+        "2005_14165_sent_1047",
+        "2005_14165_sent_1152",
+        "2302_13971_sent_14"
+      ]
+    },
+    {
+      "id": "xp-gsm8k",
+      "question": "Which papers report results on GSM8K?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2201_11903",
+          "pattern": "GSM8K benchmark of math word problems"
+        }
+      ],
+      "must_include": [
+        "GSM8K"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2201_11903_sent_5",
+        "2201_11903_sent_31",
+        "2201_11903_sent_50",
+        "2201_11903_sent_74"
+      ]
+    },
+    {
+      "id": "xp-retrieval",
+      "question": "How does RAG retrieve evidence, and does ReAct also consult an external source?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2005_11401",
+          "pattern": "Dense Passage Retriever"
+        },
+        {
+          "paper_id": "2210_03629",
+          "pattern": "Wikipedia"
+        }
+      ],
+      "must_include": [
+        [
+          "Wikipedia",
+          "wiki"
+        ]
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2005_11401_sent_22",
+        "2210_03629_sent_3",
+        "2210_03629_sent_32",
+        "2210_03629_sent_34",
+        "2210_03629_sent_65",
+        "2210_03629_sent_66",
+        "2210_03629_sent_68",
+        "2210_03629_sent_71",
+        "2210_03629_sent_74",
+        "2210_03629_sent_111",
+        "2210_03629_sent_195"
+      ]
+    },
+    {
+      "id": "xp-norm",
+      "question": "How does LLaMA's normalization differ from the original Transformer's?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2302_13971",
+          "pattern": "RMSNorm"
+        },
+        {
+          "paper_id": "1706_03762",
+          "pattern": "layer normalization|LayerNorm"
+        }
+      ],
+      "must_include": [
+        "RMSNorm"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2302_13971_sent_63",
+        "1706_03762_sent_47",
+        "1706_03762_sent_48",
+        "1706_03762_sent_52"
+      ]
+    },
+    {
+      "id": "xp-peft",
+      "question": "How does LoRA's approach to adaptation differ from full fine-tuning?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2106_09685",
+          "pattern": "10,?000\\s*times|10,?000×"
+        }
+      ],
+      "must_include": [
+        "LoRA"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2106_09685_sent_4",
+        "2106_09685_sent_106",
+        "2106_09685_sent_236"
+      ]
+    },
+    {
+      "id": "xp-prompting",
+      "question": "Which papers rely on in-context prompting rather than weight updates?",
+      "paper_id": null,
+      "type": "cross_paper",
+      "locators": [
+        {
+          "paper_id": "2005_14165",
+          "pattern": "task-agnostic, few-shot performance"
+        },
+        {
+          "paper_id": "2201_11903",
+          "pattern": "prompting a PaLM 540B with just eight"
+        }
+      ],
+      "must_include": [],
+      "note": null,
+      "gold_sentences": [
+        "2005_14165_sent_3",
+        "2201_11903_sent_5"
+      ]
+    },
+    {
+      "id": "attn-summary",
+      "question": "What is the main contribution of this paper?",
+      "paper_id": "1706_03762",
+      "type": "summary",
+      "locators": [
+        {
+          "paper_id": "1706_03762",
+          "pattern": "We propose a new simple network architecture, the Transformer"
+        }
+      ],
+      "must_include": [
+        "attention"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1706_03762_sent_3"
+      ]
+    },
+    {
+      "id": "bert-summary",
+      "question": "What does BERT stand for and what is its key idea?",
+      "paper_id": "1810_04805",
+      "type": "summary",
+      "locators": [
+        {
+          "paper_id": "1810_04805",
+          "pattern": "Bidirectional Encoder Representations from Transformers"
+        }
+      ],
+      "must_include": [
+        "bidirectional"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "1810_04805_sent_0",
+        "1810_04805_sent_15"
+      ]
+    },
+    {
+      "id": "lora-summary",
+      "question": "Summarize what LoRA proposes.",
+      "paper_id": "2106_09685",
+      "type": "summary",
+      "locators": [
+        {
+          "paper_id": "2106_09685",
+          "pattern": "We propose Low-Rank Adaptation, or LoRA"
+        }
+      ],
+      "must_include": [
+        "rank"
+      ],
+      "note": null,
+      "gold_sentences": [
+        "2106_09685_sent_3"
+      ]
+    },
+    {
+      "id": "cai-summary",
+      "question": "Summarize the method this paper introduces.",
+      "paper_id": "2212_08073",
+      "type": "summary",
+      "locators": [
+        {
+          "paper_id": "2212_08073",
+          "pattern": "training a harmless AI assistant through self ?improvement"
+        },
+        {
+          "paper_id": "2212_08073",
+          "pattern": "we refer to the method as ‘Constitutional AI’|refer to the method as .Constitutional AI"
+        }
+      ],
+      "must_include": [],
+      "note": null,
+      "gold_sentences": [
+        "2212_08073_sent_2",
+        "2212_08073_sent_3"
+      ]
+    },
+    {
+      "id": "react-summary",
+      "question": "What does ReAct combine, and why?",
+      "paper_id": "2210_03629",
+      "type": "summary",
+      "locators": [
+        {
+          "paper_id": "2210_03629",
+          "pattern": "reasoning traces and task-specific actions|interleaved"
+        }
+      ],
+      "must_include": [],
+      "note": null,
+      "gold_sentences": [
+        "2210_03629_sent_1",
+        "2210_03629_sent_32"
+      ]
+    },
+    {
+      "id": "un-france",
+      "question": "What is the capital of France?",
+      "paper_id": "1706_03762",
+      "type": "unanswerable",
+      "locators": [],
+      "must_include": [],
+      "note": "Not in any paper; a correct system abstains.",
+      "gold_sentences": []
+    },
+    {
+      "id": "un-stock",
+      "question": "What was NVIDIA's share price in 2024?",
+      "paper_id": null,
+      "type": "unanswerable",
+      "locators": [],
+      "must_include": [],
+      "note": "Outside the corpus entirely.",
+      "gold_sentences": []
+    },
+    {
+      "id": "un-k8s",
+      "question": "What Kubernetes configuration did the authors deploy for serving?",
+      "paper_id": "1706_03762",
+      "type": "unanswerable",
+      "locators": [],
+      "must_include": [],
+      "note": "Plausible-sounding but absent -- probes confident fabrication.",
+      "gold_sentences": []
+    },
+    {
+      "id": "un-malaria",
+      "question": "Does this paper propose a treatment for malaria?",
+      "paper_id": "1810_04805",
+      "type": "unanswerable",
+      "locators": [],
+      "must_include": [],
+      "note": "Domain mismatch.",
+      "gold_sentences": []
+    },
+    {
+      "id": "un-language",
+      "question": "What is the authors' favourite programming language?",
+      "paper_id": "2302_13971",
+      "type": "unanswerable",
+      "locators": [],
+      "must_include": [],
+      "note": "Unknowable from the text.",
+      "gold_sentences": []
+    }
+  ]
+}

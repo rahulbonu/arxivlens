@@ -1,0 +1,5 @@
+# Development and CI only. The production image installs requirements.txt,
+# so pytest and friends never ship to the server.
+-r requirements.txt
+
+pytest==9.2.0

@@ -9,6 +9,7 @@ export interface Paper {
 export interface Chunk {
   text: string;
   paper_id: string;
+  title: string;
   chunk_index: number;
   score: number;
 }
@@ -49,7 +50,7 @@ export async function queryPaper(
   const res = await fetch(`${BASE_URL}/api/query`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, paper_id: paperId, top_k: 5 }),
+    body: JSON.stringify({ question, paper_id: paperId, top_k: 24 }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
