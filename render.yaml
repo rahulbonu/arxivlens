@@ -1,0 +1,63 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+#
+# Deploy with:  Render dashboard -> New -> Blueprint -> pick this repo.
+# Render reads this file and creates the service, so nothing is configured by
+# hand except the two secrets below, which are deliberately kept out of git.
+
+services:
+  - type: web
+    name: arxivlens-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+
+    # The container needs ~480-520 MB resident: torch plus the MiniLM
+    # embedding model. The 512 MB tier (0.5c-512mb) leaves no headroom and
+    # will be OOM-killed under load, so this asks for a plan with at least
+    # 1 GB. Render renamed its plans in August 2026 to IDs like `1c-2g`; if
+    # this value is rejected, set the plan in the dashboard instead and keep
+    # everything else from this file.
+    plan: standard
+
+    region: oregon
+
+    # Returns 200 even when the index is empty, reporting `status: degraded`
+    # in the body, so a half-built service is visible without failing the
+    # deploy outright.
+    healthCheckPath: /api/health
+
+    autoDeploy: true
+
+    # 45 MB of embeddings. Without this the index is rebuilt on every
+    # restart and any PDF a visitor uploads is lost.
+    disk:
+      name: chroma-db
+      mountPath: /app/chroma_db
+      sizeGB: 1
+
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+
+      # sync: false means Render prompts for the value and it is never
+      # written to this file or the repository.
+      - key: GEMINI_API_KEY
+        sync: false
+
+      # The exact origin of the deployed frontend, e.g.
+      # https://arxivlens.vercel.app -- set once the frontend exists.
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+      # Optional: admits Vercel preview URLs, whose hostname changes per commit.
+      - key: ALLOWED_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+
+      - key: RETRIEVER
+        value: sentence_window
+
+      # Builds the index on first boot if the disk is empty. Adds 1-2 minutes
+      # to that first start only; later restarts find the disk populated and
+      # start immediately.
+      - key: SEED_ON_BOOT
+        value: "1"

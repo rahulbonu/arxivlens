@@ -13,7 +13,42 @@ any machine rebuilds from arXiv in about a minute.
 | Build | Docker. Image is ~1.5 GB, mostly CPU-only torch. |
 | Network | Outbound HTTPS, for arXiv and the LLM provider. |
 
-## 1. Backend
+## 1. Backend on Render (blueprint)
+
+`render.yaml` in the repository root defines the service, so almost nothing is
+configured by hand.
+
+1. Push the repo to GitHub (done).
+2. In Render: **New → Blueprint**, choose this repository, apply.
+3. Render reads `render.yaml` and prompts for the two values deliberately kept
+   out of git:
+   - `GEMINI_API_KEY` — your key
+   - `ALLOWED_ORIGINS` — the frontend's exact origin. If the frontend does not
+     exist yet, put `http://localhost:3000` and change it later.
+4. Confirm the plan has **at least 1 GB of RAM**. The blueprint asks for
+   `standard`; Render renamed plans in August 2026 to IDs such as `1c-2g`, so
+   this may need adjusting in the dashboard. **Do not accept a 512 MB plan** —
+   the container needs ~480–520 MB resident and will be OOM-killed.
+5. Deploy. **The first boot takes several minutes**: it builds the image
+   (~2.6 GB, mostly torch) and then, because the disk starts empty and
+   `SEED_ON_BOOT=1`, downloads ten papers and computes 8,301 embeddings before
+   the server binds its port. Later restarts find the disk populated and start
+   immediately.
+
+If that first deploy times out waiting for the port, move the seeding to a
+pre-deploy step instead — set `SEED_ON_BOOT=0` and add
+`preDeployCommand: python seed_papers.py` to the service.
+
+### Verify
+
+```bash
+curl https://YOUR-SERVICE.onrender.com/api/health
+```
+
+Expect `status: ok` with ten papers, 1,282 chunks and 8,301 sentences.
+`status: degraded` means the process is alive but the index is empty.
+
+## 1b. Backend on any other host
 
 Create a Docker web service pointing at `backend/`, on an instance with at
 least 1 GB of RAM.
